@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Goals
+{% endblock %}
+
+{% block main %}
+    <h1>Goals</h1>
+
+    <table class="table table-dark table-sm">
+        <thead>
+            <tr>
+                <th>Maintenance Calories</th>
+                <th>Goal Caloric Count</th>
+                <th>Goal Protein Intake</th>
+                <th>Goal Fat Intake</th>
+                <th>Goal Carb Intake</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ targets["maintenance"] | round | int }} kcal</td>
+                <td>{{ targets["calories"] | round | int }} kcal</td>
+                <td>{{ targets["protein"] | round | int }} g</td>
+                <td>{{ targets["fats"] | round | int }} g</td>
+                <td>{{ targets["carbs"] | round | int }} g</td>
+            </tr>
+        </tbody>
+    </table>
+
+{% endblock %}

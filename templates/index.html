@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <h1>Staying Healthy!</h1>
+
+    <table class="table table-dark table-sm">
+        <thead>
+            <tr>
+                <th>Date &amp Time</th>
+                <th>Step Count</th>
+                <th>Step Score</th>
+                <th>Sleep Score</th>
+                <th>Todays Cal</th>
+                <th>Goal Cal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row["date"] }}</td>
+                <td>{{ row["steps"] if row["steps"] is not none else "-" }}</td>
+                <td>{{ row["step_score"] if row["step_score"] is not none else "-" }}</td>
+                <td>{{ row["sleep_score"] if row["sleep_score"] is not none else "-" }}</td>
+                <td>
+                    {% if row["calories"] is not none %}
+                        {{ row["calories"] | round | int }} kcal
+                    {% else %}-{% endif %}
+                </td>
+                <td>
+                    {% if goal_calories is not none %}
+                        {{ goal_calories | round | int }} kcal
+                    {% else %}-{% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No logs yet. <a href="/daily">Log your day</a>.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

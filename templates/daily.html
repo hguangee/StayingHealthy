@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Daily{% endblock %}
+
+{% block main %}
+    <h1>Daily</h1>
+
+    <form action="/daily" method="post">
+        <div>
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" value="{{ today }}" required>
+        </div>
+        <div>
+            <label for="steps">Steps</label>
+            <input type="number" id="steps" name="steps" min="0" max="200000" required>
+        </div>
+        <div>
+            <label for="bedtime">Bedtime</label>
+            <input type="time" id="bedtime" name="bedtime" required>
+        </div>
+        <div>
+            <label for="wake_time">Wake time</label>
+            <input type="time" id="wake_time" name="wake_time" required>
+        </div>
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}

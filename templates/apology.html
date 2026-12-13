@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block title %}Error{% endblock %}
+
+{% block main %}
+    <div class="apology">
+        <h1>{{ code }}</h1>
+        <p>{{ message }}</p>
+        <a href="javascript:history.back()">Go back</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Macros Comparison
+{% endblock %}
+
+{% block main %}
+    <h1>Macros comparison</h1>
+
+    {% if not daily %}
+        <p>No macros logged today. <a href="/macros">Log your macros</a>.</p>
+    {% elif not goal %}
+        <p>No goal set yet. <a href="/goals">Set your goals</a>.</p>
+    {% else %}
+        <table class="table table-dark table-sm">
+            <thead>
+                <tr>
+                    <th>Macro</th>
+                    <th>Today</th>
+                    <th>Goal</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Calories</td>
+                    <td>{{ daily["calories"] | round | int }} kcal</td>
+                    <td>{{ goal["calories"] | round | int }} kcal</td>
+                    <td>
+                        {% if daily["calories"] > goal["calories"] %}
+                            <span style="color: red">Exceeded</span>
+                        {% else %}
+                            <span style="color: green">Within target</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Protein</td>
+                    <td>{{ daily["protein_g"] | round | int }} g</td>
+                    <td>{{ goal["protein"] | round | int }} g</td>
+                    <td>
+                        {% if daily["protein_g"] > goal["protein"] %}
+                            <span style="color: red">Exceeded</span>
+                        {% else %}
+                            <span style="color: green">Within target</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Carbs</td>
+                    <td>{{ daily["carbs_g"] | round | int }} g</td>
+                    <td>{{ goal["carbs"] | round | int }} g</td>
+                    <td>
+                        {% if daily["carbs_g"] > goal["carbs"] %}
+                            <span style="color: red">Exceeded</span>
+                        {% else %}
+                            <span style="color: green">Within target</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Fats</td>
+                    <td>{{ daily["fat_g"] | round | int }} g</td>
+                    <td>{{ goal["fats"] | round | int }} g</td>
+                    <td>
+                        {% if daily["fat_g"] > goal["fats"] %}
+                            <span style="color: red">Exceeded</span>
+                        {% else %}
+                            <span style="color: green">Within target</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
