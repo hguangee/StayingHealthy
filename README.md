@@ -69,3 +69,8 @@ Organising code. I separated the project into app.py for routes and helpers.py f
 Debugging. I read tracebacks, fixed NameError, KeyError, and invalid SQL, and traced mismatched form field names between HTML and Python. I also learned to rebuild the database when the schema changes.
 
 Time zones. I used Python's zoneinfo module so that "today" always means today in Singapore, not in the server's time zone.
+
+#### How to run
+pip install -r requirements.txt
+sqlite3 health.db < schema.sql
+flask run
